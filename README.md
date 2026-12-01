@@ -1,3 +1,12 @@
+# Links 
+
+ Live URL - https://jeetp.site.je/index.php
+ ADMIN login - https://jeetp.site.je/admin.php
+
+
+
+
+
 # Factory Box Loyalty Rewards System
 
 A web application for a physical-goods factory to run a box-based customer loyalty program. Customers prove they purchased a product by entering a unique 12-character code printed inside each box, accumulate points under their mobile number, and redeem rewards. The factory owner manages code batches, CSV exports for printing, reward inventory, pending fulfillments, and brute-force fraud monitoring from a protected dashboard.
