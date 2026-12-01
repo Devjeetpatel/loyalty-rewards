@@ -61,10 +61,10 @@ CREATE TABLE IF NOT EXISTS box_codes (
   KEY idx_box_codes_redeemed_by (redeemed_by),
   CONSTRAINT fk_box_codes_batch
     FOREIGN KEY (batch_id) REFERENCES batches (id)
-    ON DELETE RESTRICT ON UPDATE CASCADE,
+    ON DELETE RESTRICT,
   CONSTRAINT fk_box_codes_customer
     FOREIGN KEY (redeemed_by) REFERENCES customers (id)
-    ON DELETE RESTRICT ON UPDATE CASCADE,
+    ON DELETE RESTRICT,
   -- A redeemed code must say who and when; others must not.
   CONSTRAINT chk_box_codes_redeemed CHECK (
     (status = 'redeemed' AND redeemed_by IS NOT NULL AND redeemed_at IS NOT NULL)
@@ -105,10 +105,10 @@ CREATE TABLE IF NOT EXISTS redemptions (
   KEY idx_redemptions_status (status, created_at),
   CONSTRAINT fk_redemptions_customer
     FOREIGN KEY (customer_id) REFERENCES customers (id)
-    ON DELETE RESTRICT ON UPDATE CASCADE,
+    ON DELETE RESTRICT,
   CONSTRAINT fk_redemptions_reward
     FOREIGN KEY (reward_id) REFERENCES rewards (id)
-    ON DELETE RESTRICT ON UPDATE CASCADE
+    ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------
